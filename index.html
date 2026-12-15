@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120F0D">
+<title>그로우빈스 홈페이지 — 30년 커피 아카이브</title>
+<meta name="description" content="30년 커피 현장의 기록 위에 선 그로우빈스. SCA 라이선스 Q 그레이더(2013 CQI · 2025 SCA Q-115143), 바리스타 수강생 700명 배출. 커피강사 육성, 3채널 홍보 협업, 원두 납품, 시그니처 드립백. 서울 강서구 방화동.">
+<style>
+  :root{
+    --ink:#120F0D;
+    --ink-2:#1B1613;
+    --paper:#F4EFE6;
+    --paper-2:#EDE6DA;
+    --copper:#C97036;
+    --copper-deep:#9A5325;
+    --stone:#D8CEBF;
+    --muted:#6B6157;
+    --line:rgba(18,15,13,.16);
+    --line-soft:rgba(18,15,13,.09);
+    --line-dark:rgba(244,239,230,.18);
+    --line-dark-soft:rgba(244,239,230,.09);
+    --sans:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --serif:'Hahmlet','Apple SD Gothic Neo',serif;
+    --latin:'Bodoni Moda',Didot,'Times New Roman',serif;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --pad:clamp(18px,4.6vw,64px);
+    --head:60px;
+    --fs-display:clamp(2.05rem,6.4vw,4.5rem);
+    --fs-h2:clamp(1.62rem,4.2vw,2.9rem);
+    --fs-h3:clamp(1.1rem,2.4vw,1.62rem);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.72;letter-spacing:-.012em;
+    overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none !important}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+  h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:600;letter-spacing:-.025em;line-height:1.3}
+  p{margin:0}
+  ul,ol,dl,dd{margin:0;padding:0;list-style:none}
+  :focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+  ::selection{background:var(--copper);color:var(--paper)}
+
+  .wrap{width:100%;max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ── editorial atoms ─────────────────────── */
+  .runhead{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding-bottom:10px;border-bottom:1px solid var(--line);
+    font-family:var(--latin);font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--muted);
+  }
+  .runhead .rh-r{color:var(--copper-deep);white-space:nowrap}
+  .dark .runhead{border-color:var(--line-dark);color:rgba(244,239,230,.5)}
+  .dark .runhead .rh-r{color:var(--copper)}
+  .sec{padding-block:clamp(52px,8vw,104px)}
+  .sec--paper2{background:var(--paper-2)}
+  .gridlines{position:relative}
+  .gridlines::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+    background-size:25% 100%;
+    opacity:.85;
+  }
+  .gridlines > *{position:relative;z-index:1}
+  .kicker{
+    font-family:var(--latin);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--copper-deep);
+  }
+  .sec-title{margin-top:14px;font-size:var(--fs-h2);line-height:1.24;word-break:keep-all}
+  .sec-lead{margin-top:16px;max-width:46ch;color:var(--muted);font-size:clamp(13.5px,1.7vw,15px);word-break:keep-all}
+  .sec-head{display:grid;gap:clamp(18px,3vw,30px);margin-bottom:clamp(30px,5vw,54px)}
+  @media(min-width:920px){
+    .sec-head{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:end;column-gap:clamp(28px,5vw,72px)}
+    .sec-head .sec-lead{margin-top:0;justify-self:end}
+  }
+  section[id]{scroll-margin-top:calc(var(--head) + 2px)}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:14px 24px;border:1px solid transparent;
+    font-size:12.5px;font-weight:600;letter-spacing:.01em;
+    transition:background .25s,color .25s,border-color .25s;
+    white-space:nowrap;
+  }
+  .btn--paper{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  .btn--paper:hover{background:var(--copper);border-color:var(--copper);color:#fff}
+  .btn--ghost{background:transparent;color:var(--paper);border-color:rgba(244,239,230,.42)}
+  .btn--ghost:hover{border-color:var(--paper);background:rgba(244,239,230,.08)}
+  .btn--ink{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .btn--ink:hover{background:var(--copper-deep);border-color:var(--copper-deep)}
+  .btn--hair{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn--hair:hover{border-color:var(--ink);background:rgba(18,15,13,.04)}
+  .btn .ar{font-family:var(--latin);transition:transform .25s}
+  .btn:hover .ar{transform:translateX(3px)}
+
+  /* ── header ──────────────────────────────── */
+  .head{
+    position:sticky;top:0;z-index:80;background:rgba(18,15,13,.93);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-dark-soft);
+  }
+  .head-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--head)}
+  .brand{display:flex;align-items:center;gap:10px;flex:none;color:var(--paper)}
+  .brand b{font-family:var(--latin);font-size:17px;font-weight:400;letter-spacing:.22em;line-height:1}
+  .brand i{width:6px;height:6px;border-radius:50%;background:var(--copper);display:block;flex:none}
+  .nav{display:flex;align-items:center;gap:clamp(14px,2.8vw,32px)}
+  .nav a{
+    position:relative;padding:5px 0;font-size:12.5px;
+    color:rgba(244,239,230,.72);transition:color .2s;letter-spacing:.01em;
+  }
+  .nav a::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--copper);
+    transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav a:hover{color:var(--paper)}
+  .nav a:hover::after{transform:scaleX(1)}
+  .nav-toggle{display:none;width:38px;height:38px;margin-right:-6px;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+  .nav-toggle span{display:block;width:20px;height:1px;background:var(--paper);transition:transform .3s,width .3s}
+  .nav-toggle span + span{width:13px;align-self:flex-end;margin-right:9px}
+  .nav-toggle[aria-expanded="true"] span:first-child{transform:translateY(3px) rotate(45deg)}
+  .nav-toggle[aria-expanded="true"] span + span{width:20px;margin-right:0;transform:translateY(-3px) rotate(-45deg)}
+  .head-bar{height:1px;width:0;background:var(--copper)}
+  @media(max-width:899px){
+    .nav-toggle{display:flex}
+    .nav{
+      position:absolute;left:0;right:0;top:100%;display:grid;gap:0;
+      background:rgba(18,15,13,.98);border-bottom:1px solid var(--line-dark);
+      max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1);
+    }
+    .nav.is-open{max-height:380px}
+    .nav a{padding:15px var(--pad);font-size:14px;border-top:1px solid var(--line-dark-soft)}
+    .nav a::after{display:none}
+  }
+
+  /* ── hero ────────────────────────────────── */
+  .hero{position:relative;background:var(--ink);color:var(--paper);overflow:hidden}
+  .hero-media{position:absolute;inset:0}
+  .hero-media img{width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+  .hero-veil{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(100deg,rgba(18,15,13,.94) 0%,rgba(18,15,13,.82) 38%,rgba(18,15,13,.38) 72%,rgba(18,15,13,.6) 100%),
+      linear-gradient(to top,rgba(18,15,13,.96) 0%,rgba(18,15,13,.15) 48%,rgba(18,15,13,.55) 100%);
+  }
+  .hero-in{
+    position:relative;z-index:1;display:flex;flex-direction:column;
+    min-height:clamp(560px,88vh,820px);
+    min-height:clamp(560px,88svh,820px);
+    padding-block:clamp(26px,4vw,44px) clamp(30px,4vw,48px);
+  }
+  .hero-top{
+    display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;
+    font-family:var(--latin);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;
+    color:rgba(244,239,230,.6);
+  }
+  .hero-top i{font-style:normal;color:var(--copper)}
+  .hero-body{margin-top:auto;padding-top:clamp(40px,7vw,90px);max-width:min(100%,680px)}
+  .hero h1{
+    margin-top:clamp(16px,2.4vw,24px);
+    font-size:var(--fs-display);line-height:1.22;letter-spacing:-.035em;
+    word-break:keep-all;
+  }
+  .hero h1 em{font-style:normal;color:var(--copper)}
+  .hero-phil{
+    margin-top:clamp(20px,3vw,30px);
+    padding-left:16px;border-left:1px solid rgba(201,112,54,.75);
+    font-family:var(--serif);font-size:clamp(1rem,2.5vw,1.3rem);
+    line-height:1.62;color:rgba(244,239,230,.94);word-break:keep-all;
+  }
+  .hero-sub{
+    margin-top:clamp(16px,2.4vw,22px);max-width:44ch;
+    font-size:clamp(12.5px,1.7vw,14px);line-height:1.78;
+    color:rgba(244,239,230,.6);word-break:keep-all;
+  }
+  .hero-cta{display:flex;flex-wrap:wrap;gap:9px;margin-top:clamp(24px,3.4vw,34px)}
+  .stats{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px;
+    margin-top:clamp(30px,4.4vw,50px);padding-top:16px;
+    border-top:1px solid var(--line-dark);
+  }
+  .stats > div{min-width:0;padding-right:12px}
+  .stats > div:nth-child(even){border-left:1px solid var(--line-dark);padding-left:clamp(12px,1.8vw,18px)}
+  .stats > div:nth-child(n+3){border-top:1px solid var(--line-dark-soft);padding-top:16px}
+  .stat-num{font-family:var(--latin);font-size:clamp(23px,4.2vw,34px);line-height:1;color:var(--paper);letter-spacing:-.01em}
+  .stat-num--word{font-size:clamp(17px,3vw,24px);line-height:1.15;letter-spacing:-.015em;padding-top:.12em;white-space:nowrap}
+  .stat-num .u{font-family:var(--sans);font-size:.38em;margin-left:2px;color:rgba(244,239,230,.7);letter-spacing:0}
+  .stat-label{display:block;margin-top:8px;font-size:clamp(10px,1.4vw,11.5px);line-height:1.5;color:rgba(244,239,230,.5);word-break:keep-all}
+  @media(min-width:660px){
+    .stats{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:0}
+    .stats > div{padding-top:0;padding-right:12px}
+    .stats > div + div{border-left:1px solid var(--line-dark);padding-left:clamp(12px,1.8vw,18px)}
+    .stats > div:nth-child(n+3){border-top:0;padding-top:0}
+  }
+
+  /* ── marquee ─────────────────────────────── */
+  .marquee{
+    position:relative;overflow:hidden;background:var(--ink);
+    border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);
+    padding-block:13px;
+  }
+  .mq-track{display:flex;width:max-content;animation:mq 46s linear infinite;will-change:transform}
+  .marquee:hover .mq-track{animation-play-state:paused}
+  .mq-half{display:flex;flex:none}
+  .mq-half span{
+    display:inline-flex;align-items:center;gap:18px;padding-right:18px;
+    font-family:var(--latin);font-size:11px;letter-spacing:.26em;text-transform:uppercase;
+    color:rgba(244,239,230,.66);white-space:nowrap;
+  }
+  .mq-half span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--copper);opacity:.9}
+  .mq-half span:nth-child(4n+2){color:rgba(244,239,230,.4)}
+  @keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+  /* ── archive / roast profile ─────────────── */
+  .archive{background:var(--ink);color:var(--paper);padding-block:clamp(40px,6vw,72px) clamp(46px,6.5vw,84px)}
+  .arch-head{
+    display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;
+    gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line-dark);
+  }
+  .arch-head h2{font-size:clamp(1.5rem,3.6vw,2.2rem);margin-top:10px}
+  .arch-head .ah-r{
+    font-family:var(--latin);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+    color:rgba(244,239,230,.45);text-align:right;line-height:1.9;
+  }
+  .arch-head .ah-r b{display:block;color:var(--copper);font-weight:400;font-size:12px;letter-spacing:.16em}
+
+  .curve-wrap{position:relative;overflow:hidden;height:clamp(168px,24vw,290px);margin-top:clamp(22px,3.4vw,34px)}
+  .curve{width:100%;height:100%;display:block;overflow:visible}
+  .curve .grid{stroke:rgba(244,239,230,.1);stroke-width:1;vector-effect:non-scaling-stroke}
+  .curve .grid-dash{stroke:rgba(244,239,230,.07);stroke-width:1;stroke-dasharray:2 6;vector-effect:non-scaling-stroke}
+  .curve .line{fill:none;stroke:var(--copper);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+  .curve .line-glow{fill:none;stroke:rgba(201,112,54,.28);stroke-width:7;vector-effect:non-scaling-stroke;stroke-linecap:round}
+  .curve .area{fill:url(#curveFade);opacity:.55}
+  .curve .draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2.4s .25s cubic-bezier(.4,0,.2,1) forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .cnode{
+    position:absolute;transform:translate(-50%,-50%);
+    width:38px;height:38px;display:grid;place-items:center;
+    border-radius:50%;
+  }
+  .cnode::before{
+    content:"";width:9px;height:9px;border-radius:50%;
+    background:var(--ink);border:1px solid rgba(201,112,54,.85);
+    transition:background .3s,transform .3s,box-shadow .3s;
+  }
+  .cnode::after{
+    content:"";position:absolute;top:50%;left:50%;width:26px;height:26px;border-radius:50%;
+    transform:translate(-50%,-50%);
+    border:1px solid rgba(201,112,54,0);transition:border-color .3s,transform .3s;
+  }
+  .cnode:hover::before{background:rgba(201,112,54,.5)}
+  .cnode[aria-pressed="true"]::before{
+    background:var(--copper);transform:scale(1.15);
+    box-shadow:0 0 0 4px rgba(201,112,54,.16),0 0 18px 4px rgba(201,112,54,.45);
+  }
+  .cnode[aria-pressed="true"]::after{border-color:rgba(201,112,54,.55);transform:translate(-50%,-50%) scale(1.1)}
+  .cguide{
+    position:absolute;top:0;bottom:0;left:12.5%;width:1px;padding:0;border:0;
+    background:linear-gradient(to bottom,rgba(201,112,54,0),rgba(201,112,54,.55));
+    transition:left .5s cubic-bezier(.4,0,.2,1);pointer-events:none;
+  }
+  .cguide::after{
+    content:"";position:absolute;left:-2px;bottom:0;width:5px;height:5px;
+    background:var(--copper);transform:rotate(45deg);opacity:.9;
+  }
+  .curve-cap{
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;
+    margin-top:2px;font-family:var(--latin);font-size:9px;letter-spacing:.2em;
+    text-transform:uppercase;color:rgba(244,239,230,.34);
+  }
+
+  .era-index{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    margin-top:clamp(18px,2.6vw,26px);border-top:1px solid var(--line-dark);
+  }
+  .era-btn{
+    min-width:0;padding:14px 6px 12px;border-right:1px solid var(--line-dark-soft);
+    transition:background .25s;text-align:center;
+  }
+  .era-btn:last-child{border-right:0}
+  .era-btn:hover{background:rgba(244,239,230,.035)}
+  .era-btn .y{
+    display:block;font-family:var(--latin);font-size:clamp(15px,2.4vw,20px);
+    letter-spacing:.02em;color:rgba(244,239,230,.5);transition:color .25s;
+  }
+  .era-btn .r{
+    display:block;margin-top:6px;font-size:clamp(10px,1.4vw,11.5px);
+    line-height:1.45;color:rgba(244,239,230,.4);word-break:keep-all;transition:color .25s;
+  }
+  .era-btn .bar{display:block;height:1px;width:0;background:var(--copper);margin-bottom:12px;transition:width .4s}
+  .era-btn[aria-pressed="true"] .y{color:var(--copper)}
+  .era-btn[aria-pressed="true"] .r{color:rgba(244,239,230,.85)}
+  .era-btn[aria-pressed="true"] .bar{width:100%}
+
+  .profile-read{
+    display:grid;gap:clamp(16px,3vw,40px);
+    margin-top:clamp(26px,3.6vw,38px);padding-top:clamp(22px,3vw,30px);
+    border-top:1px solid var(--line-dark);
+  }
+  @media(min-width:860px){
+    .profile-read{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);column-gap:clamp(30px,5vw,72px)}
+  }
+  .pr{display:none}
+  .pr.is-on{display:block;animation:prIn .5s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes prIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .pr-year{
+    display:block;font-family:var(--latin);font-size:clamp(3.2rem,9vw,5.4rem);
+    line-height:.94;letter-spacing:-.02em;color:var(--copper);
+  }
+  .pr-role{margin-top:12px;font-family:var(--serif);font-size:clamp(1.15rem,2.6vw,1.5rem);color:var(--paper)}
+  .pr-en{
+    display:block;margin-top:6px;font-family:var(--latin);font-size:9.5px;
+    letter-spacing:.2em;text-transform:uppercase;color:rgba(244,239,230,.42);line-height:1.7;
+  }
+  .pr-story{font-size:clamp(13.5px,1.8vw,15.5px);line-height:1.85;color:rgba(244,239,230,.82);word-break:keep-all}
+  .pr-keys{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+  .pr-keys li{
+    font-size:11px;padding:5px 10px;border:1px solid var(--line-dark);
+    color:rgba(244,239,230,.7);letter-spacing:.01em;
+  }
+  .pr-hint{
+    margin-top:14px;font-family:var(--latin);font-size:9px;letter-spacing:.2em;
+    text-transform:uppercase;color:rgba(244,239,230,.28);
+  }
+
+  /* ── manifesto ───────────────────────────── */
+  .manifesto{position:relative;background:var(--paper);padding-block:clamp(56px,9vw,120px)}
+  .man-grid{display:grid;gap:clamp(24px,4vw,56px)}
+  @media(min-width:920px){
+    .man-grid{grid-template-columns:minmax(0,.3fr) minmax(0,1fr);column-gap:clamp(30px,5vw,72px)}
+  }
+  .man-side{min-width:0}
+  .man-main{min-width:0}
+  .man-word{
+    font-family:var(--latin);font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.06;
+    letter-spacing:.02em;color:var(--ink);
+  }
+  .man-word span{display:block;color:transparent;-webkit-text-stroke:1px rgba(18,15,13,.45);text-stroke:1px rgba(18,15,13,.45)}
+  .man-side p.note{
+    margin-top:14px;font-size:11.5px;line-height:1.75;color:var(--muted);
+    max-width:22ch;word-break:keep-all;
+  }
+  .man-statement{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(1.62rem,5.1vw,3.5rem);line-height:1.46;letter-spacing:-.03em;
+    word-break:keep-all;text-wrap:balance;
+  }
+  .man-statement .u{
+    color:var(--copper);
+    background-image:linear-gradient(transparent 68%,rgba(201,112,54,.22) 68%);
+    background-repeat:no-repeat;
+  }
+  .man-foot{
+    display:grid;gap:16px;margin-top:clamp(26px,4vw,44px);
+    padding-top:clamp(20px,3vw,28px);border-top:1px solid var(--line);
+  }
+  @media(min-width:720px){.man-foot{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:26px}}
+  .man-foot div{min-width:0}
+  .man-foot b{
+    display:block;font-family:var(--latin);font-size:10px;font-weight:400;letter-spacing:.2em;
+    color:var(--copper-deep);margin-bottom:7px;
+  }
+  .man-foot p{font-size:12px;line-height:1.7;color:var(--muted);word-break:keep-all}
+
+  /* ── business index / accordion ──────────── */
+  .index{border-top:1px solid var(--line)}
+  .row{border-bottom:1px solid var(--line)}
+  .row-btn{
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+    align-items:center;gap:clamp(12px,2.4vw,26px);
+    width:100%;padding:clamp(18px,2.8vw,28px) 0;
+    transition:background .25s;
+  }
+  .row-btn:hover{background:rgba(18,15,13,.025)}
+  .row-num{
+    font-family:var(--latin);font-size:clamp(1.5rem,3.6vw,2.6rem);line-height:1;
+    color:var(--copper);letter-spacing:-.02em;
+  }
+  .row-title{min-width:0}
+  .row-title .kr{
+    display:block;font-family:var(--serif);font-weight:600;
+    font-size:clamp(1.05rem,2.4vw,1.5rem);letter-spacing:-.02em;
+    color:var(--ink);word-break:keep-all;line-height:1.4;
+  }
+  .row-title .en{
+    display:block;margin-top:5px;font-family:var(--latin);font-size:9.5px;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.6;
+  }
+  .row-tag{
+    display:inline-block;margin-left:8px;padding:2px 7px;
+    font-family:var(--latin);font-size:8.5px;letter-spacing:.16em;
+    background:var(--copper);color:#fff;vertical-align:2px;
+  }
+  .row-plus{position:relative;width:16px;height:16px;flex:none;color:var(--ink)}
+  .row-plus::before,.row-plus::after{content:"";position:absolute;background:currentColor;transition:transform .35s,opacity .3s}
+  .row-plus::before{left:0;right:0;top:7.5px;height:1px}
+  .row-plus::after{top:0;bottom:0;left:7.5px;width:1px}
+  .row.is-open .row-plus::after{transform:scaleY(0);opacity:0}
+  .row.is-open .row-btn .kr{color:var(--copper-deep)}
+  .panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.4,0,.2,1)}
+  .panel > div{overflow:hidden}
+  .row.is-open .panel{grid-template-rows:1fr}
+  .panel-in{
+    display:grid;gap:clamp(20px,3.4vw,40px);
+    padding:0 0 clamp(26px,4vw,42px);
+  }
+  @media(min-width:860px){.panel-in{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);column-gap:clamp(28px,4.6vw,60px)}}
+  .panel-txt{min-width:0;opacity:0;transform:translateY(6px);transition:opacity .45s .1s,transform .45s .1s}
+  .row.is-open .panel-txt{opacity:1;transform:none}
+  .panel-txt .lede{
+    font-family:var(--serif);font-size:clamp(1rem,2.2vw,1.28rem);
+    line-height:1.62;color:var(--ink);word-break:keep-all;
+  }
+  .panel-txt .lede em{font-style:normal;color:var(--copper-deep)}
+  .panel-txt .body{
+    margin-top:14px;font-size:13px;line-height:1.85;color:var(--muted);word-break:keep-all;
+  }
+  .mini-list{margin-top:18px;border-top:1px solid var(--line)}
+  .mini-list li{
+    display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;
+    padding:10px 0;border-bottom:1px solid var(--line-soft);min-width:0;
+  }
+  .mini-list .n{
+    font-family:var(--latin);font-size:10px;letter-spacing:.14em;color:var(--copper-deep);padding-top:3px;
+  }
+  .mini-list .t{min-width:0}
+  .mini-list b{display:block;font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.6;word-break:keep-all}
+  .mini-list span.s{display:block;margin-top:2px;font-size:12px;line-height:1.65;color:var(--muted);word-break:keep-all}
+  .panel-cta{margin-top:20px}
+  .panel-cta .btn{font-size:12px;padding:12px 18px}
+
+  /* ── case study (02 대표 레퍼런스) ───────── */
+  .case{
+    grid-column:1/-1;min-width:0;
+    margin-top:clamp(2px,1vw,8px);padding-top:clamp(16px,2.6vw,24px);
+    border-top:1px solid var(--line);
+    opacity:0;transform:translateY(6px);transition:opacity .45s .22s,transform .45s .22s;
+  }
+  .row.is-open .case{opacity:1;transform:none}
+  .case-top{
+    display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+    gap:4px 14px;font-family:var(--latin);font-size:9.5px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .case-top b{font-weight:400;color:var(--copper-deep)}
+  .case-body{display:grid;gap:clamp(16px,3vw,30px);margin-top:clamp(12px,2vw,18px);min-width:0}
+  @media(min-width:860px){
+    .case-body{grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);column-gap:clamp(26px,4.4vw,56px);align-items:start}
+  }
+  .case-main,.case-side{min-width:0}
+  .case-title{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(1.06rem,2.4vw,1.42rem);line-height:1.42;
+    color:var(--ink);word-break:keep-all;
+  }
+  .case-title em{font-style:normal;color:var(--copper-deep)}
+  .case-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+  .case-meta li{
+    max-width:100%;padding:3px 8px;border:1px solid var(--line);
+    font-size:10.5px;line-height:1.55;color:var(--muted);letter-spacing:.01em;
+  }
+  .case-desc{margin-top:12px;font-size:12.5px;line-height:1.82;color:var(--muted);word-break:keep-all}
+  .case-desc + .case-desc{margin-top:9px}
+  .case-desc b{font-weight:600;color:var(--ink)}
+  .case-kpi{border-top:1px solid var(--line)}
+  .case-kpi > div{
+    display:grid;grid-template-columns:minmax(54px,auto) minmax(0,1fr);gap:12px;
+    align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line-soft);min-width:0;
+  }
+  .case-kpi dt{
+    font-family:var(--latin);font-size:clamp(15px,2.6vw,20px);line-height:1.15;
+    color:var(--copper-deep);letter-spacing:-.01em;white-space:nowrap;
+  }
+  .case-kpi dd{min-width:0;font-size:11.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+  .case-kpi dd b{display:block;font-weight:600;font-size:12px;line-height:1.5;color:var(--ink)}
+  .case-foot{
+    display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;
+    margin-top:clamp(14px,2.4vw,20px);padding-top:14px;border-top:1px solid var(--line-soft);
+  }
+  .case-src{
+    display:inline-flex;align-items:center;gap:7px;padding-bottom:3px;
+    font-size:11.5px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--copper);
+  }
+  .case-src .ar{font-family:var(--latin);color:var(--copper)}
+  .case-src:hover{color:var(--copper-deep)}
+  .case-foot .btn{font-size:12px;padding:12px 18px}
+
+  .panel-vis{min-width:0;opacity:0;transform:translateY(6px);transition:opacity .45s .16s,transform .45s .16s}
+  .row.is-open .panel-vis{opacity:1;transform:none}
+  .frame{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--ink)}
+  .frame img{width:100%;height:100%;object-fit:cover}
+  .frame--43{aspect-ratio:4/3}
+  .frame figcaption{
+    position:absolute;left:0;bottom:0;right:0;
+    display:flex;justify-content:space-between;gap:10px;
+    padding:10px 12px;background:linear-gradient(to top,rgba(18,15,13,.85),rgba(18,15,13,0));
+    font-family:var(--latin);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;
+    color:rgba(244,239,230,.72);
+  }
+  .chan-map{display:grid;gap:0;border-top:1px solid var(--line)}
+  .chan-map li{
+    display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:baseline;
+    padding:12px 0;border-bottom:1px solid var(--line-soft);min-width:0;
+  }
+  .chan-map .cn{font-family:var(--latin);font-size:11px;letter-spacing:.12em;color:var(--copper-deep);padding-top:2px}
+  .chan-map b{display:block;font-size:12.5px;font-weight:600;color:var(--ink)}
+  .chan-map span{display:block;font-size:11.5px;color:var(--muted);line-height:1.65;word-break:keep-all}
+  .chan-flow{
+    margin-top:18px;padding:14px 16px;border:1px solid var(--line);
+    font-family:var(--latin);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+  }
+  .chan-flow b{font-weight:400;color:var(--copper-deep)}
+  .spec-list{border-top:1px solid var(--line)}
+  .spec-list div{
+    display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;
+    padding:11px 0;border-bottom:1px solid var(--line-soft);min-width:0;
+  }
+  .spec-list .k{font-family:var(--latin);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper-deep);padding-top:3px}
+  .spec-list .v{font-size:12.5px;line-height:1.7;color:var(--muted);word-break:keep-all}
+
+  /* ── proof / credentials ─────────────────── */
+  .proof{
+    position:relative;background:var(--ink);color:var(--paper);
+    border-top:1px solid var(--line-dark);
+    padding-block:clamp(42px,6.4vw,80px) clamp(50px,7.4vw,96px);
+  }
+  .proof h2{color:var(--paper)}
+  .proof .runhead{border-color:var(--line-dark);color:rgba(244,239,230,.5)}
+  .proof .runhead .rh-r{color:var(--copper)}
+  .proof .sec-lead{color:rgba(244,239,230,.6)}
+  .proof-grid{display:grid;gap:clamp(28px,4.6vw,60px);min-width:0}
+  @media(min-width:900px){
+    .proof-grid{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);column-gap:clamp(30px,5vw,76px);align-items:start}
+  }
+  .proof-col{min-width:0}
+  .cert{margin:0;padding:clamp(8px,1.6vw,14px);background:rgba(244,239,230,.045);border:1px solid var(--line-dark)}
+  .cert-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .cert img{width:100%;height:auto;box-shadow:0 20px 44px rgba(0,0,0,.45)}
+  .cert-hint{display:none;margin-top:8px;font-size:10.5px;line-height:1.5;color:rgba(244,239,230,.4)}
+  @media(max-width:640px){
+    .cert-scroll img{width:520px;max-width:none}
+    .cert-hint{display:block}
+  }
+  .cert figcaption{
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;margin-top:11px;
+    font-family:var(--latin);font-size:8.5px;letter-spacing:.19em;text-transform:uppercase;
+    color:rgba(244,239,230,.52);
+  }
+  .cert figcaption b{font-weight:400;color:var(--copper)}
+  .cred{margin-top:clamp(16px,2.4vw,22px);border-top:1px solid var(--line-dark)}
+  .cred li{
+    display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;
+    padding:10px 0;border-bottom:1px solid var(--line-dark-soft);min-width:0;
+  }
+  .cred .y{font-family:var(--latin);font-size:10.5px;letter-spacing:.1em;color:var(--copper);padding-top:4px}
+  .cred b{display:block;font-size:12.5px;font-weight:600;line-height:1.5;color:rgba(244,239,230,.92);word-break:keep-all}
+  .cred .s{display:block;margin-top:2px;font-size:11px;line-height:1.6;color:rgba(244,239,230,.46);word-break:keep-all}
+  .big-proof{
+    display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;
+    padding-bottom:clamp(12px,2vw,18px);border-bottom:1px solid var(--line-dark);
+  }
+  .big-proof .n{
+    font-family:var(--latin);font-size:clamp(3.1rem,10vw,5.2rem);line-height:.86em;
+    letter-spacing:-.03em;color:var(--copper);
+  }
+  .big-proof .n em{
+    font-family:var(--sans);font-style:normal;font-size:.28em;margin-left:3px;
+    color:rgba(244,239,230,.8);letter-spacing:0;
+  }
+  .big-proof .cap{
+    flex:1 1 150px;min-width:0;padding-bottom:4px;
+    font-size:11.5px;line-height:1.65;color:rgba(244,239,230,.5);word-break:keep-all;
+  }
+  .big-proof .cap b{display:block;margin-bottom:3px;font-size:12.5px;font-weight:600;color:rgba(244,239,230,.9)}
+  .lect-head{
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;
+    margin-top:clamp(18px,2.6vw,26px);padding-bottom:8px;border-bottom:1px solid var(--line-dark);
+    font-family:var(--latin);font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+    color:rgba(244,239,230,.45);
+  }
+  .lect-head .rh-r{color:var(--copper)}
+  .lect li{padding:9px 0;border-bottom:1px solid var(--line-dark-soft)}
+  .lect b{display:block;font-size:12.5px;font-weight:600;line-height:1.5;color:rgba(244,239,230,.9);word-break:keep-all}
+  .lect span{display:block;margin-top:1px;font-size:11.5px;line-height:1.6;color:rgba(244,239,230,.45);word-break:keep-all}
+  .proof-note{
+    margin-top:clamp(14px,2.2vw,18px);font-size:11.5px;line-height:1.75;
+    color:rgba(244,239,230,.42);word-break:keep-all;
+  }
+  .proof-note b{font-weight:600;color:rgba(244,239,230,.78)}
+
+  /* ── media console ───────────────────────── */
+  .media{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+  .console-top{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    gap:10px 18px;padding-bottom:14px;border-bottom:1px solid var(--line-dark);
+  }
+  .console-top .ct-l{display:flex;align-items:center;gap:10px;font-family:var(--latin);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(244,239,230,.55)}
+  .led{width:6px;height:6px;border-radius:50%;background:var(--copper);box-shadow:0 0 8px 1px rgba(201,112,54,.8);animation:blink 2.4s steps(1,end) infinite}
+  @keyframes blink{0%,70%{opacity:1}71%,100%{opacity:.25}}
+  .console-top .ct-r{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:rgba(244,239,230,.4)}
+  .eq{display:flex;align-items:flex-end;gap:2px;height:12px}
+  .eq i{display:block;width:2px;background:var(--copper);opacity:.7;animation:eq 1.2s ease-in-out infinite}
+  .eq i:nth-child(1){height:4px;animation-delay:0s}
+  .eq i:nth-child(2){height:9px;animation-delay:.15s}
+  .eq i:nth-child(3){height:6px;animation-delay:.3s}
+  .eq i:nth-child(4){height:11px;animation-delay:.45s}
+  @keyframes eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+  .media h2{margin-top:14px;font-size:var(--fs-h2)}
+  .media .sec-lead{color:rgba(244,239,230,.58);margin-top:14px}
+  .media-head{display:grid;gap:clamp(18px,3vw,30px);margin-top:clamp(22px,4vw,34px);margin-bottom:clamp(24px,4vw,38px)}
+  @media(min-width:920px){
+    .media-head{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:end;column-gap:clamp(28px,5vw,72px)}
+    .media-head .sec-lead{justify-self:end;margin-top:0}
+  }
+  .tabs{display:flex;flex-wrap:wrap;gap:8px}
+  .tab{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 14px;border:1px solid var(--line-dark);
+    font-family:var(--latin);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:rgba(244,239,230,.62);transition:border-color .22s,color .22s,background .22s;
+  }
+  .tab i{width:5px;height:5px;border-radius:50%;background:rgba(244,239,230,.3);transition:background .22s,box-shadow .22s}
+  .tab:hover{border-color:rgba(244,239,230,.5);color:var(--paper)}
+  .tab[aria-pressed="true"]{background:var(--copper);border-color:var(--copper);color:#fff}
+  .tab[aria-pressed="true"] i{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.9)}
+  .monitors{display:grid;gap:clamp(18px,3vw,26px)}
+  @media(min-width:820px){.monitors{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .monitor{min-width:0;border:1px solid var(--line-dark);background:rgba(244,239,230,.02);display:flex;flex-direction:column}
+  .mon-screen{position:relative;overflow:hidden;background:#0B0908;border-bottom:1px solid var(--line-dark)}
+  .mon-screen--169{aspect-ratio:16/9}
+  .mon-screen--45{aspect-ratio:4/5}
+  .mon-screen--916{aspect-ratio:9/16;max-height:420px}
+  @media(min-width:820px){.mon-screen--916{aspect-ratio:3/4;max-height:none}}
+  .mon-screen img{width:100%;height:100%;object-fit:cover;opacity:.82;transition:opacity .4s,transform .8s}
+  .monitor[data-ch="yt"] .mon-screen img{object-position:84% 50%}
+  .monitor[data-ch="tt"] .mon-screen img{object-position:72% 38%}
+  .monitor:hover .mon-screen img{opacity:.95;transform:scale(1.02)}
+  .mon-screen::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(to bottom,rgba(18,15,13,.16) 0 1px,transparent 1px 3px);
+    mix-blend-mode:multiply;opacity:.5;
+  }
+  .mon-ch{
+    position:absolute;left:10px;top:9px;z-index:2;
+    font-family:var(--latin);font-size:8px;letter-spacing:.2em;text-transform:uppercase;
+    padding:3px 7px;background:rgba(18,15,13,.72);color:rgba(244,239,230,.85);
+  }
+  .mon-live{
+    position:absolute;right:10px;top:9px;z-index:2;display:flex;align-items:center;gap:5px;
+    font-family:var(--latin);font-size:8px;letter-spacing:.18em;text-transform:uppercase;
+    padding:3px 7px;background:rgba(201,112,54,.9);color:#fff;
+  }
+  .mon-live i{width:4px;height:4px;border-radius:50%;background:#fff;animation:blink 1.6s steps(1,end) infinite}
+  .mon-play{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+    width:44px;height:44px;border:1px solid rgba(244,239,230,.7);border-radius:50%;
+    display:grid;place-items:center;
+  }
+  .mon-play::before{content:"";width:0;height:0;border-left:9px solid rgba(244,239,230,.9);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+  .mon-tc{
+    position:absolute;left:10px;right:10px;bottom:9px;z-index:2;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;color:rgba(244,239,230,.8);
+  }
+  .mon-tc .bar{height:1px;background:rgba(244,239,230,.28);flex:1;margin-inline:4px;position:relative}
+  .mon-tc .bar span{position:absolute;left:0;top:0;height:1px;width:32%;background:var(--copper)}
+  .mon-stamp{
+    position:absolute;left:10px;bottom:34px;z-index:2;
+    font-family:var(--latin);font-size:clamp(1.4rem,3vw,1.9rem);line-height:1;color:rgba(244,239,230,.9);
+    letter-spacing:-.02em;
+  }
+  .mon-body{padding:clamp(14px,2.4vw,18px);display:flex;flex-direction:column;flex:1;min-width:0}
+  .mon-handle{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--copper)}
+  .mon-case{
+    align-self:flex-start;display:inline-block;margin-top:9px;
+    font-family:var(--latin);font-size:8px;letter-spacing:.18em;text-transform:uppercase;
+    padding:2px 7px;border:1px solid rgba(201,112,54,.45);color:var(--copper);line-height:1.5;
+  }
+  .mon-body h3{margin-top:8px;font-size:clamp(.98rem,2.2vw,1.08rem);line-height:1.5;color:var(--paper);word-break:keep-all}
+  .mon-desc{margin-top:7px;font-size:12px;line-height:1.7;color:rgba(244,239,230,.55);word-break:keep-all}
+  .mon-desc b{font-weight:600;color:rgba(244,239,230,.82)}
+  .mon-formats{margin-top:14px;border-top:1px solid var(--line-dark-soft)}
+  .mon-formats li{
+    display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:baseline;
+    padding:8px 0;border-bottom:1px solid var(--line-dark-soft);min-width:0;
+  }
+  .mon-formats .n{font-family:var(--latin);font-size:8.5px;letter-spacing:.1em;color:rgba(244,239,230,.4)}
+  .mon-formats b{font-size:11.5px;font-weight:600;color:rgba(244,239,230,.86);word-break:keep-all}
+  .mon-formats em{display:block;font-style:normal;font-size:10.5px;color:rgba(244,239,230,.42);margin-top:1px;line-height:1.5;word-break:keep-all}
+  .mon-link{
+    display:inline-flex;align-items:center;gap:7px;margin-top:14px;
+    padding-top:12px;border-top:1px solid var(--line-dark-soft);
+    font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--paper);
+  }
+  .mon-link .ar{color:var(--copper);font-family:var(--latin)}
+  .mon-link:hover{color:var(--copper)}
+  button.mon-link{width:100%}
+  .media-note{
+    margin-top:clamp(18px,3vw,26px);padding-top:14px;border-top:1px solid var(--line-dark-soft);
+    display:flex;gap:8px;font-size:11px;line-height:1.7;color:rgba(244,239,230,.42);word-break:keep-all;
+  }
+  .media-note b{color:rgba(244,239,230,.72);font-weight:600}
+  .media-note span{min-width:0;flex:1}
+
+  /* ── contact ─────────────────────────────── */
+  .contact-grid{display:grid;gap:clamp(26px,4vw,56px);min-width:0}
+  @media(min-width:940px){.contact-grid{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);column-gap:clamp(30px,5vw,72px)}}
+  .contact-meta{margin-top:clamp(24px,3.4vw,34px);border-top:1px solid var(--line)}
+  .contact-meta div{
+    display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;
+    padding:12px 0;border-bottom:1px solid var(--line-soft);min-width:0;
+  }
+  .contact-meta .k{font-family:var(--latin);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper-deep);padding-top:3px}
+  .contact-meta .v{font-size:12.5px;line-height:1.7;color:var(--muted);word-break:keep-all}
+  .contact-meta .v a{border-bottom:1px solid rgba(201,112,54,.55);padding-bottom:1px;color:var(--ink)}
+  .contact-meta .v a:hover{color:var(--copper-deep);border-color:var(--copper-deep)}
+  .form-card{border:1px solid var(--line);background:rgba(255,255,255,.4);padding:clamp(18px,3.2vw,32px);min-width:0}
+  .form-kicker{
+    display:flex;justify-content:space-between;gap:10px;align-items:baseline;
+    padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--line);
+    font-family:var(--latin);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  }
+  .form-kicker b{font-weight:400;color:var(--copper-deep)}
+  .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  @media(min-width:520px){.chips{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .chip{
+    padding:11px 4px;border:1px solid var(--line);text-align:center;
+    font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.3;
+    transition:background .2s,color .2s,border-color .2s;word-break:keep-all;
+  }
+  .chip:hover{border-color:var(--ink);color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .fields{display:grid;gap:13px;margin-top:16px}
+  @media(min-width:640px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field--full{grid-column:1/-1}
+  .field label{font-size:10.5px;font-weight:600;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;font-family:var(--latin)}
+  .field label .req{color:var(--copper);margin-left:3px}
+  .field input,.field textarea{
+    width:100%;font:inherit;font-size:13px;color:var(--ink);
+    background:transparent;border:0;border-bottom:1px solid var(--line);
+    padding:9px 2px;border-radius:0;-webkit-appearance:none;appearance:none;
+    transition:border-color .2s,background .2s;
+  }
+  .field textarea{min-height:78px;resize:vertical;line-height:1.65}
+  .field input::placeholder,.field textarea::placeholder{color:#A79C8E}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--ink);background:rgba(255,255,255,.5)}
+  .field [aria-invalid="true"]{border-color:#A8412A}
+  .field-err{font-size:10.5px;color:#A8412A;line-height:1.5}
+  .form-actions{margin-top:18px;display:grid;gap:9px}
+  .form-note{font-size:10.5px;line-height:1.6;color:var(--muted);text-align:center}
+  .done{
+    display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;
+    border:1px solid rgba(201,112,54,.5);background:rgba(201,112,54,.07);
+    padding:14px;margin-bottom:18px;animation:prIn .45s cubic-bezier(.2,.7,.3,1) both;
+  }
+  .done .tick{
+    width:20px;height:20px;flex:none;border-radius:50%;background:var(--copper);color:#fff;
+    display:grid;place-items:center;font-size:11px;line-height:1;
+  }
+  .done b{display:block;font-size:12px;color:var(--ink)}
+  .done p{margin-top:3px;font-size:11px;line-height:1.65;color:var(--muted);word-break:keep-all}
+  .revise{
+    margin-top:clamp(32px,5vw,54px);padding-top:16px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .revise p{font-size:11.5px;color:var(--muted);word-break:keep-all}
+  .revise a{
+    display:inline-flex;align-items:center;gap:7px;padding-bottom:3px;
+    font-size:12px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--copper);
+  }
+  .revise a:hover{color:var(--copper-deep)}
+  .revise a span{font-family:var(--latin);color:var(--copper)}
+
+  /* ── footer ──────────────────────────────── */
+  .foot{
+    background:var(--ink);color:rgba(244,239,230,.65);overflow:hidden;
+    padding-top:clamp(34px,5vw,54px);
+    padding-bottom:calc(clamp(26px,4vw,38px) + env(safe-area-inset-bottom));
+  }
+  .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;padding-bottom:22px;border-bottom:1px solid var(--line-dark)}
+  .foot-brand b{font-family:var(--latin);font-size:16px;font-weight:400;letter-spacing:.22em;color:var(--paper)}
+  .foot-brand p{margin-top:10px;font-size:11.5px;line-height:1.8;color:rgba(244,239,230,.5);word-break:keep-all}
+  .foot-contact{display:grid;gap:5px;margin-top:14px}
+  .foot-contact a,.foot-contact .fc{
+    display:flex;align-items:baseline;gap:9px;font-size:12px;
+    color:rgba(244,239,230,.74);transition:color .2s;
+  }
+  .foot-contact a:hover{color:var(--paper)}
+  .foot-contact .k{
+    flex:none;width:64px;font-family:var(--latin);font-size:8.5px;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--copper);
+  }
+  .form-direct{margin-top:10px;font-size:10.5px;line-height:1.7;color:var(--muted);text-align:center}
+  .form-direct a{color:var(--ink);border-bottom:1px solid rgba(201,112,54,.55);padding-bottom:1px}
+  .foot-nav{display:flex;flex-wrap:wrap;gap:7px 20px;align-content:flex-start}
+  .foot-nav a{font-size:11.5px;color:rgba(244,239,230,.62)}
+  .foot-nav a:hover{color:var(--paper)}
+  .foot-wm{
+    margin-top:clamp(20px,3vw,30px);
+    font-family:var(--latin);font-weight:400;
+    font-size:clamp(2.4rem,12.6vw,9.4rem);line-height:.9;letter-spacing:.01em;
+    color:transparent;-webkit-text-stroke:1px rgba(244,239,230,.22);
+    white-space:nowrap;overflow:hidden;
+  }
+  .foot-bot{
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;
+    margin-top:clamp(16px,2.4vw,24px);font-family:var(--latin);
+    font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,239,230,.3);
+  }
+
+  /* ── fixed spine (wide screens only) ─────── */
+  .spine{
+    display:none;position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:40;
+    writing-mode:vertical-rl;pointer-events:none;
+    font-family:var(--latin);font-size:9px;letter-spacing:.3em;text-transform:uppercase;
+    color:rgba(18,15,13,.32);
+  }
+  @media(min-width:1320px){.spine{display:flex;align-items:center;gap:14px}}
+
+  /* ── toast ───────────────────────────────── */
+  .toast{
+    position:fixed;left:50%;z-index:95;bottom:calc(18px + env(safe-area-inset-bottom));
+    transform:translate(-50%,14px);max-width:calc(100% - 28px);
+    background:var(--paper);color:var(--ink);border:1px solid rgba(18,15,13,.2);
+    padding:12px 18px;font-size:12px;line-height:1.5;text-align:center;
+    opacity:0;pointer-events:none;transition:opacity .28s,transform .28s;
+    box-shadow:0 16px 40px rgba(18,15,13,.32);
+  }
+  .toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+  /* ── reveal ──────────────────────────────── */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1)}
+  .reveal.is-in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal,.pr.is-on,.done{opacity:1;transform:none;transition:none;animation:none}
+    .mq-track{animation:none}
+    .curve .draw{animation:none;stroke-dashoffset:0}
+    .led,.eq i,.mon-live i{animation:none}
+    *{transition-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="spine" aria-hidden="true"><span>Growbeans</span><span>—</span><span>Coffee Archive / 30 Years</span></div>
+
+<!-- ── header ───────────────────────────────── -->
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="그로우빈스 홈">
+      <i aria-hidden="true"></i><b>GROWBEANS</b>
+    </a>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#history">30년 이력</a>
+      <a href="#proof">자격·검증</a>
+      <a href="#business">강사 육성</a>
+      <a href="#contact">협업·납품</a>
+      <a href="#media">미디어·스토어</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기">
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="head-bar" id="headBar" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+
+  <!-- ── HERO ───────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-media">
+      <img src="hero.jpg" width="1600" height="900"
+           alt="다크 스튜디오 조명 아래 갓 로스팅한 원두와 핸드드립 카라페에서 피어오르는 증기">
+    </div>
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <p class="hero-top">
+        <span>Seoul · Banghwa-dong</span><i aria-hidden="true">/</i>
+        <span>Since 2017</span><i aria-hidden="true">/</i>
+        <span>30 Years in Coffee</span>
+      </p>
+
+      <div class="hero-body">
+        <h1>30년의 커피 현장,<br>이제 <em>사람과 브랜드</em>를<br>키웁니다.</h1>
+        <p class="hero-phil">커피와 사람이 함께 성장하고,<br>사람에게 성장을 돕는 커피인</p>
+        <p class="hero-sub">
+          인스턴트 커피 마케팅부터 공정무역, 커피농장 총괄이사, 스페셜티 로스터리까지 —
+          그로우빈스 대표 권성진
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn--paper" href="#business">커피강사 과정 보기 <span class="ar" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#proof">자격·출강 이력 <span class="ar" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#contact">협업·납품 문의 <span class="ar" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <dl class="stats">
+        <div>
+          <dt class="stat-num">30<span class="u">년</span></dt>
+          <dd class="stat-label">커피 현장 경력<br>인스턴트 13년 + 원두 17년</dd>
+        </div>
+        <div>
+          <dt class="stat-num">700<span class="u">명+</span></dt>
+          <dd class="stat-label">바리스타 수강생 배출<br>그로우빈스 2017 — 2026</dd>
+        </div>
+        <div>
+          <dt class="stat-num stat-num--word">Q-Grader</dt>
+          <dd class="stat-label">CQI 2013 · SCA Q-115143<br>국제 커피감별사</dd>
+        </div>
+        <div>
+          <dt class="stat-num">276<span class="u">만+</span></dt>
+          <dd class="stat-label">유튜브 누적 조회<br>3채널 운영</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE ────────────────────────────── -->
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-track" id="mqTrack">
+      <div class="mq-half">
+        <span>30 Years in Coffee</span>
+        <span>SCA Licensed Q Grader · Q-115143</span>
+        <span>700 Students Trained</span>
+        <span>Coffee Instructor Academy</span>
+        <span>YouTube 2.76M+</span>
+        <span>Since 2017 · Banghwa-dong</span>
+        <span>B2B Roastery</span>
+        <span>Drip Bag</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 01 ARCHIVE / ROAST PROFILE ─────────── -->
+  <section class="archive" id="history">
+    <div class="wrap">
+      <div class="arch-head">
+        <div>
+          <p class="kicker" style="color:var(--copper)">Section 01 — Archive</p>
+          <h2>30년 커피 아카이브</h2>
+        </div>
+        <p class="ah-r"><b>ROAST PROFILE / CAREER</b>1996 — 2026</p>
+      </div>
+
+      <div class="curve-wrap">
+        <svg class="curve" viewBox="0 0 720 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="curveFade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#C97036" stop-opacity=".18"/>
+              <stop offset="100%" stop-color="#C97036" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line class="grid-dash" x1="0" y1="60" x2="720" y2="60"/>
+          <line class="grid" x1="0" y1="130" x2="720" y2="130"/>
+          <line class="grid-dash" x1="0" y1="200" x2="720" y2="200"/>
+          <line class="grid" x1="0" y1="270" x2="720" y2="270"/>
+          <path class="area" d="M0,246 C40,236 62,214 90,200 C152,182 212,178 270,165 C344,148 392,128 450,110 C520,92 576,70 630,55 C668,45 700,40 720,37 L720,300 L0,300 Z"/>
+          <path class="line-glow draw" d="M0,246 C40,236 62,214 90,200 C152,182 212,178 270,165 C344,148 392,128 450,110 C520,92 576,70 630,55 C668,45 700,40 720,37"/>
+          <path class="line draw" d="M0,246 C40,236 62,214 90,200 C152,182 212,178 270,165 C344,148 392,128 450,110 C520,92 576,70 630,55 C668,45 700,40 720,37"/>
+        </svg>
+
+        <div class="cguide" id="cguide" aria-hidden="true"></div>
+        <button class="cnode" style="left:12.5%;top:66.67%" data-year="1996" aria-pressed="true" aria-label="1996년 인스턴트 커피 마케팅 시기 보기"></button>
+        <button class="cnode" style="left:37.5%;top:55%" data-year="2009" aria-pressed="false" aria-label="2009년 커피 입문·공정무역·교육 시기 보기"></button>
+        <button class="cnode" style="left:62.5%;top:36.67%" data-year="2014" aria-pressed="false" aria-label="2014년 커피농장 총괄 시기 보기"></button>
+        <button class="cnode" style="left:87.5%;top:18.33%" data-year="2017" aria-pressed="false" aria-label="2017년 그로우빈스 창업 이후 보기"></button>
+      </div>
+
+      <div class="curve-cap">
+        <span>Drying → Maillard → Development</span>
+        <span>Tap a node</span>
+      </div>
+
+      <div class="era-index" role="group" aria-label="경력 연대 선택">
+        <button class="era-btn" data-year="1996" aria-pressed="true">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="y">1996</span><span class="r">인스턴트 마케팅</span>
+        </button>
+        <button class="era-btn" data-year="2009" aria-pressed="false">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="y">2009</span><span class="r">커피 입문 · 공정무역</span>
+        </button>
+        <button class="era-btn" data-year="2014" aria-pressed="false">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="y">2014</span><span class="r">농장 총괄</span>
+        </button>
+        <button class="era-btn" data-year="2017" aria-pressed="false">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="y">2017</span><span class="r">그로우빈스 · 현재</span>
+        </button>
+      </div>
+
+      <div class="profile-read" aria-live="polite">
+        <div class="pr is-on" data-year="1996">
+          <span class="pr-year">1996</span>
+          <p class="pr-role">인스턴트 커피 마케팅</p>
+          <span class="pr-en">Instant Coffee · Distribution / 13 yrs</span>
+        </div>
+        <div class="pr is-on" data-year="1996">
+          <p class="pr-story">
+            ㈜동서 마케팅팀에서 상품기획을, 동서식품 대리점을 직접 운영하며 유통을 배웠습니다.
+            ㈜이레커피 마케팅 부장, ㈜라이프추리 마케팅 이사를 거치며 13년 동안
+            기성 커피가 팔리는 구조를 숫자로 읽는 훈련을 했습니다.
+          </p>
+          <ul class="pr-keys">
+            <li>㈜동서 상품기획</li><li>동서식품 대리점 운영</li><li>㈜이레커피 마케팅 부장</li><li>㈜라이프추리 마케팅 이사</li>
+          </ul>
+        </div>
+
+        <div class="pr" data-year="2009">
+          <span class="pr-year">2009</span>
+          <p class="pr-role">커피 입문 · 공정무역 · 교육</p>
+          <span class="pr-en">Fair Trade &amp; Coffee Education</span>
+        </div>
+        <div class="pr" data-year="2009">
+          <p class="pr-story">
+            2009년 커피 향에 이끌려 공부를 시작했고, 2013년 미국 CQI Q-Grader(국제 커피감별사)를 취득했습니다.
+            (재)아름다운커피 커피교육팀장으로 공정무역 커피를 가르치며
+            한 잔의 값이 농부에게 돌아가는 구조를 현장에서 확인했습니다.
+          </p>
+          <ul class="pr-keys">
+            <li>2009 커피 입문</li><li>2013 CQI Q-Grader</li><li>(재)아름다운커피 커피교육팀장</li><li>㈜캠프식스코리아 대표이사</li>
+          </ul>
+        </div>
+
+        <div class="pr" data-year="2014">
+          <span class="pr-year">2014</span>
+          <p class="pr-role">커피농장 총괄</p>
+          <span class="pr-en">Coffee Farm Director</span>
+        </div>
+        <div class="pr" data-year="2014">
+          <p class="pr-story">
+            ㈜팔당커피농장 총괄이사로 재배와 수확, 가공까지 농장의 사계절을 총괄했습니다.
+            (사)관광음식문화협회 커피감별사 자격검정위원장을 맡아
+            산지와 품질을 재는 기준을 세우는 일을 함께했습니다.
+          </p>
+          <ul class="pr-keys">
+            <li>㈜팔당커피농장 총괄이사</li><li>(사)관광음식문화협회 자격검정위원장</li><li>산지 · 품질 시스템</li>
+          </ul>
+        </div>
+
+        <div class="pr" data-year="2017">
+          <span class="pr-year">2017</span>
+          <p class="pr-role">그로우빈스 — 로스터리 &amp; 강사 육성</p>
+          <span class="pr-en">Growbeans · Roastery &amp; Academy / Now</span>
+        </div>
+        <div class="pr" data-year="2017">
+          <p class="pr-story">
+            2017년 그로우빈스를 창업하고 UCEI 커피강사·커피교육기관 인증을 받았습니다.
+            2026년 7월까지 바리스타 수강생 700명을 배출했고,
+            2025년 SCA LICENSED Q GRADER(License Q-115143)를 취득했습니다.
+            지금은 서울 강서구 방화동에서 직접 로스팅하고 직접 가릅니다.
+          </p>
+          <ul class="pr-keys">
+            <li>2017 창업</li><li>UCEI 커피교육기관 인증</li><li>바리스타 700명+ 배출</li><li>2025 SCA LICENSED Q GRADER</li>
+          </ul>
+        </div>
+      </div>
+      <p class="pr-hint">* 곡선의 네 지점이 이력의 네 단계입니다</p>
+    </div>
+  </section>
+
+  <!-- ── 02 PROOF / CREDENTIALS ─────────────── -->
+  <section class="proof" id="proof">
+    <div class="wrap">
+      <div class="runhead">
+        <span>Section 02 — Credentials</span>
+        <span class="rh-r">Verified / 2013 — 2028</span>
+      </div>
+
+      <div class="sec-head" style="margin-top:clamp(20px,3.4vw,32px)">
+        <div>
+          <p class="kicker" style="color:var(--copper)">Proof of Craft</p>
+          <h2 class="sec-title">30년은 말이 아니라,<br>증서와 수강생으로 남습니다.</h2>
+        </div>
+        <p class="sec-lead">
+          2013년 국제 커피감별사, 2025년 SCA 라이선스 Q 그레이더, 그리고 700명의 수강생.
+          그로우빈스가 가르치는 기준이 어디서 왔는지 보여 드립니다.
+        </p>
+      </div>
+
+      <div class="proof-grid">
+        <!-- LEFT — 실물 자격증 + 자격 요약 -->
+        <div class="proof-col">
+          <figure class="cert">
+            <div class="cert-scroll">
+              <img src="q-grader-cert.jpg" width="1206" height="918" loading="lazy"
+                   alt="Specialty Coffee Association이 sungchin Kwon 명의로 발급한 LICENSED Q GRADER 자격증 — License Q-115143, 발급일 2025년 12월 6일, 만료일 2028년 12월 4일">
+            </div>
+            <figcaption>
+              <span><b>SCA</b> Licensed Q Grader</span>
+              <span>License Q-115143 · 2025.12.06 — 2028.12.04</span>
+            </figcaption>
+          </figure>
+          <p class="cert-hint">← 자격증을 좌우로 넘겨 크게 볼 수 있습니다</p>
+
+          <ul class="cred">
+            <li>
+              <span class="y">2013</span>
+              <span><b>CQI Q-Grader</b><span class="s">미국 커피품질협회 국제 커피감별사</span></span>
+            </li>
+            <li>
+              <span class="y">2017</span>
+              <span><b>UCEI 커피강사 · 커피교육기관 인증</b><span class="s">교육평가위원 · 커피강사 · 커피교육기관 인증</span></span>
+            </li>
+            <li>
+              <span class="y">2025</span>
+              <span><b>SCA CSP Sensory Skills — Professional</b><span class="s">Intermediate 병행 취득 · 커피 감각 평가</span></span>
+            </li>
+            <li>
+              <span class="y">2025</span>
+              <span><b>SCA CVA for Cuppers</b><span class="s">커피 가치평가 · SCA Coffee Sustainability Foundation</span></span>
+            </li>
+            <li>
+              <span class="y">2025</span>
+              <span><b>SCA LICENSED Q GRADER</b><span class="s">License Q-115143 · 2028.12.04까지 유효</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- RIGHT — 700명 배출 + 기관 출강 이력 -->
+        <div class="proof-col">
+          <div class="big-proof">
+            <p class="n">700<em>명+</em></p>
+            <p class="cap"><b>그로우빈스 바리스타 수강생 배출</b>2017 — 2026.7 · 자격과정·기관 출강 포함</p>
+          </div>
+
+          <p class="lect-head">
+            <span>10 Years+ 기관 출강</span>
+            <span class="rh-r">2017 — 2026</span>
+          </p>
+          <ul class="lect">
+            <li><b>인천광역시 교육청 특수교육지원센터</b><span>바리스타 강사 · 2017 — 2019</span></li>
+            <li><b>서울어르신취업지원센터</b><span>바리스타 강사 · 2018 — 2022</span></li>
+            <li><b>감사교육원</b><span>커피교육 특강 · 2020.05 / 2022.06</span></li>
+            <li><b>커피앤티 전시회</b><span>‘포스트 코로나 시대의 카페 운영’ 특강 · 2020.10</span></li>
+            <li><b>(재)아름다운커피 소셜카페포럼</b><span>코로나 시대 소셜카페 운영방안 특강 · 2020.10</span></li>
+            <li><b>용인시 · 다문화인재개발원</b><span>바리스타 자격과정 강사 · 2021.09</span></li>
+            <li><b>서울노인복지센터</b><span>카페 바리스타 · 로스팅 과정 특강 · 2022.06 — 07</span></li>
+            <li><b>서울 강서6복지관</b><span>바리스타 과정 · 핸드드립 과정 강사 · 2022.06 / 2025.11 — 12</span></li>
+          </ul>
+          <p class="proof-note">
+            관공서·복지관·전시회까지, 같은 커리큘럼을 <b>기관의 목적에 맞춰 다시 설계</b>해 온 10년입니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MANIFESTO ──────────────────────────── -->
+  <section class="manifesto gridlines" id="philosophy">
+    <div class="wrap man-grid">
+      <div class="man-side">
+        <p class="kicker">Manifesto</p>
+        <p class="man-word" aria-hidden="true">GROW<span>BEANS</span></p>
+        <p class="note">원두가 자라고, 그 원두를 다루는 사람이 자랍니다. 그로우빈스는 두 성장을 같은 자리에 둡니다.</p>
+      </div>
+      <div class="man-main">
+        <p class="man-statement">
+          커피와 사람이 <span class="u">함께 성장</span>하고,<br>
+          사람에게 <span class="u">성장을 돕는</span> 커피인
+        </p>
+        <div class="man-foot">
+          <div>
+            <b>01 — Coffee</b>
+            <p>농장에서 한 잔까지. 원두가 제대로 자라는 조건을 30년간 확인해 왔습니다.</p>
+          </div>
+          <div>
+            <b>02 — People</b>
+            <p>추출을 설명할 수 있는 사람, 가르칠 수 있는 사람을 만듭니다. 강사 육성이 그 일의 중심입니다.</p>
+          </div>
+          <div>
+            <b>03 — Together</b>
+            <p>매장과 브랜드의 성장을 함께 설계합니다. 3채널 콘텐츠와 원두 납품이 그 도구입니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 03 BUSINESS INDEX ──────────────────── -->
+  <section class="sec sec--paper2" id="business">
+    <div class="wrap">
+      <div class="runhead">
+        <span>Section 03 — Business Index</span>
+        <span class="rh-r">01 — 04</span>
+      </div>
+
+      <div class="sec-head" style="margin-top:clamp(22px,4vw,36px)">
+        <div>
+          <h2 class="sec-title">4대 핵심 사업</h2>
+        </div>
+        <p class="sec-lead">
+          교육, 홍보, 납품, 제품. 그로우빈스가 실제로 맡아서 하는 일은 이 네 가지입니다.
+          행을 눌러 필요한 것만 펼쳐 보세요.
+        </p>
+      </div>
+
+      <div class="index">
+
+        <!-- 01 -->
+        <article class="row is-open">
+          <h3>
+            <button class="row-btn" aria-expanded="true" aria-controls="panel1" id="btn1">
+              <span class="row-num">01</span>
+              <span class="row-title">
+                <span class="kr">커피교육 · 커피강사 육성<span class="row-tag">CORE</span></span>
+                <span class="en">Coffee Instructor Academy</span>
+              </span>
+              <span class="row-plus" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="panel" id="panel1" role="region" aria-labelledby="btn1">
+            <div>
+              <div class="panel-in">
+                <div class="panel-txt">
+                  <p class="lede">
+                    “사람에게 성장을 돕는 커피인” — 이 문장이 <em>강사 과정의 출발점</em>입니다.
+                    취미도, 자격증 한 장도 아닙니다.
+                  </p>
+                  <p class="body">
+                    추출 이론을 숫자로 설명하고, 남의 앞에서 같은 결과를 다시 만들어 내고,
+                    과정 자체를 설계할 수 있는 강사를 만듭니다. 30년 현장에서 버틴 방식 그대로 가르칩니다.
+                  </p>
+                  <ol class="mini-list">
+                    <li><span class="n">STEP 01</span><span class="t"><b>실무 기초</b><span class="s">원두·분쇄·수온·레시오. 변수를 통제하며 맛이 바뀌는 이유를 말로 설명할 수 있게.</span></span></li>
+                    <li><span class="n">STEP 02</span><span class="t"><b>추출 이론과 시연</b><span class="s">TDS·추출 수율로 레시피를 세우고, 수강생과 카메라 앞에서 재현합니다.</span></span></li>
+                    <li><span class="n">STEP 03</span><span class="t"><b>커리큘럼 설계</b><span class="s">수준 진단부터 4주·8주 과정 설계, 강의안·평가표, 모의 강의 피드백까지.</span></span></li>
+                  </ol>
+                  <div class="panel-cta">
+                    <button class="btn btn--ink" data-inquiry="강사 육성">강사 육성 과정 문의 <span class="ar" aria-hidden="true">→</span></button>
+                  </div>
+                </div>
+                <div class="panel-vis">
+                  <figure class="frame frame--43">
+                    <img src="academy.jpg" width="1440" height="1080" loading="lazy"
+                         alt="어두운 조명의 커피 아카데미 스튜디오에서 핸드드립을 내리는 장면">
+                    <figcaption><span>Academy / Brewing Studio</span><span>Growbeans</span></figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="row">
+          <h3>
+            <button class="row-btn" aria-expanded="false" aria-controls="panel2" id="btn2">
+              <span class="row-num">02</span>
+              <span class="row-title">
+                <span class="kr">마케팅 · 홍보 협업<span class="row-tag">CASE</span></span>
+                <span class="en">3-Channel Media Collaboration</span>
+              </span>
+              <span class="row-plus" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="panel" id="panel2" role="region" aria-labelledby="btn2">
+            <div>
+              <div class="panel-in">
+                <div class="panel-txt">
+                  <p class="lede">
+                    30년 경험으로 통찰력 있는 <em>마케팅 홍보 영상 촬영 협업 프로그램</em>
+                  </p>
+                  <p class="body">
+                    단순 촬영 대행이 아닙니다. 30년 커피 현장의 안목으로 브랜드·장비·매장의 강점을 먼저 짚어내고,
+                    그 강점을 세 채널에 맞는 언어로 다시 씁니다. 한 번의 기획·촬영으로 세 채널이 동시에 가동됩니다.
+                  </p>
+                  <div class="chan-flow">
+                    <b>1 Shoot</b><span>→</span><span>3 Channels</span><span>→</span><b>1 Message</b>
+                  </div>
+                  <div class="panel-cta">
+                    <button class="btn btn--ink" data-inquiry="3채널 협업">3채널 협업 문의 <span class="ar" aria-hidden="true">→</span></button>
+                  </div>
+                </div>
+                <div class="panel-vis">
+                  <ul class="chan-map">
+                    <li>
+                      <span class="cn">CH 01</span>
+                      <span><b>YouTube — 롱폼 검증</b><span>추출 실험·장비 비교·매장 투어로 전문성을 쌓는 본편</span></span>
+                    </li>
+                    <li>
+                      <span class="cn">CH 02</span>
+                      <span><b>Instagram — 릴스·감각샷</b><span>라떼아트와 메뉴, 공간의 감도를 보여 주는 스틸과 릴스</span></span>
+                    </li>
+                    <li>
+                      <span class="cn">CH 03</span>
+                      <span><b>TikTok — 숏폼 확산</b><span>30초 추출 훅으로 처음 보는 사람을 끌어오는 확산 채널</span></span>
+                    </li>
+                  </ul>
+                  <p class="body" style="margin-top:14px">
+                    촬영 원본과 편집본, 채널별 업로드 문구까지 함께 드립니다.
+                    그로우빈스 채널 업로드는 별도로 협의합니다.
+                  </p>
+                </div>
+
+                <div class="case">
+                  <div class="case-top">
+                    <span><b>Case Study</b> — 대표 레퍼런스</span>
+                    <span>CAFEMANO / MANO3 PRO-H2 · 2026</span>
+                  </div>
+                  <div class="case-body">
+                    <div class="case-main">
+                      <h4 class="case-title">마노(CAFEMANO) 브루잉 머신 협업 —<br>광고가 아니라, 매장에서의 <em>실전 검증</em></h4>
+                      <ul class="case-meta">
+                        <li>CAFEMANO 마노</li>
+                        <li>MANO3 PRO-H2</li>
+                        <li>EK Omnia 그라인더</li>
+                        <li>점드립 · 추출 변수 통제</li>
+                        <li>롱폼 + 숏폼</li>
+                      </ul>
+                      <p class="case-desc">
+                        그로우빈스 매장에 <b>MANO3 PRO-H2</b>를 두고, 원두·분쇄도·수온·레시오 가운데 하나만 바꿔 가며
+                        점드립을 내리는 실험을 했습니다. 같은 원두를 V60과 V60 NEO에 나란히 올려 마노 2그룹으로
+                        추출한 비교가 그 중심입니다. 제품을 소개하는 자리가 아니라, 장비를 매일 쓰면서
+                        조건과 결과를 숫자로 남기는 자리였습니다.
+                      </p>
+                      <p class="case-desc">
+                        <b>“울트라 라이트 원두, 왜 시고 밍밍할까? 추출 공식 공개 | 마노 2그룹 실험”</b>은
+                        최근 1년 채널 최고 조회 <b>2,266회</b>를 기록했습니다. 실패를 제목에 세운 문제 해결형 구성과,
+                        조건을 그대로 밝힌 실험 방식이 함께 통한 결과입니다. 같은 실험은 세로형 점드립 숏폼으로
+                        다시 잘라 확산했습니다.
+                      </p>
+                      <p class="case-desc">
+                        브랜드에 필요한 것은 노출이 아니라 검증입니다. 30년 현장의 눈으로 장비를 먼저 써 보고,
+                        잘 된 조건과 안 된 조건을 함께 남기는 콘텐츠는 구매를 검토하는 사장님에게 가장 설득력 있는
+                        레퍼런스가 됩니다.
+                      </p>
+                    </div>
+                    <div class="case-side">
+                      <dl class="case-kpi">
+                        <div>
+                          <dt>2,266</dt>
+                          <dd><b>최근 1년 최고 조회</b>롱폼 1편 · 2026.11</dd>
+                        </div>
+                        <div>
+                          <dt>2그룹</dt>
+                          <dd><b>V60 · V60 NEO 비교</b>같은 조건, 다른 드리퍼</dd>
+                        </div>
+                        <div>
+                          <dt>숏폼</dt>
+                          <dd><b>롱폼 → 세로형 연계</b>점드립 30초로 다시 확산</dd>
+                        </div>
+                      </dl>
+                      <div class="case-foot">
+                        <a class="case-src" href="https://www.youtube.com/@growbeans">실제 영상 — @growbeans <span class="ar" aria-hidden="true">↗</span></a>
+                        <button class="btn btn--ink" data-inquiry="3채널 협업">이 사례처럼 협업 문의 <span class="ar" aria-hidden="true">→</span></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="row">
+          <h3>
+            <button class="row-btn" aria-expanded="false" aria-controls="panel3" id="btn3">
+              <span class="row-num">03</span>
+              <span class="row-title">
+                <span class="kr">원두 납품 · 카페 운영</span>
+                <span class="en">Roastery &amp; B2B Supply</span>
+              </span>
+              <span class="row-plus" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="panel" id="panel3" role="region" aria-labelledby="btn3">
+            <div>
+              <div class="panel-in">
+                <div class="panel-txt">
+                  <p class="lede">매장 컨셉과 머신에 맞춰 원두를 고르고, <em>추출 세팅까지 함께</em> 맞춥니다.</p>
+                  <p class="body">
+                    원두만 보내고 끝내지 않습니다. 매장에서 쓰는 머신과 그라인더, 메뉴 구성, 판매 가격까지
+                    함께 보면서 세팅 기준을 잡아 드립니다. 오픈 준비 중인 매장이면 오픈 일정에 맞춰 역산합니다.
+                  </p>
+                  <div class="panel-cta">
+                    <button class="btn btn--ink" data-inquiry="원두 납품">원두 납품 문의 <span class="ar" aria-hidden="true">→</span></button>
+                  </div>
+                </div>
+                <div class="panel-vis">
+                  <div class="spec-list">
+                    <div><span class="k">Bean</span><span class="v">매장 컨셉별 원두 큐레이션 · 하우스 블렌드 / 싱글 오리진</span></div>
+                    <div><span class="k">Machine</span><span class="v">에스프레소 머신·그라인더 기준 세팅, 점드립 장비 세팅</span></div>
+                    <div><span class="k">Menu</span><span class="v">메뉴 구성과 원가 점검, 시그니처 음료 제안</span></div>
+                    <div><span class="k">Ongoing</span><span class="v">납품 후 추출 편차 점검과 바리스타 교육 지원</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="row">
+          <h3>
+            <button class="row-btn" aria-expanded="false" aria-controls="panel4" id="btn4">
+              <span class="row-num">04</span>
+              <span class="row-title">
+                <span class="kr">드립백 커피 판매</span>
+                <span class="en">Signature Drip Bag</span>
+              </span>
+              <span class="row-plus" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="panel" id="panel4" role="region" aria-labelledby="btn4">
+            <div>
+              <div class="panel-in">
+                <div class="panel-txt">
+                  <p class="lede">매장에서 내리는 <em>추출 기준을 그대로</em> 담은 시그니처 드립백.</p>
+                  <p class="body">
+                    물만 있으면 매장과 같은 잔이 나오도록 분쇄도와 봉투를 맞췄습니다.
+                    선물 세트와 카페·사무실 납품 모두 가능하고, 소량 구매도 환영합니다.
+                  </p>
+                  <ol class="mini-list">
+                    <li><span class="n">LINE 01</span><span class="t"><b>시그니처 블렌드</b><span class="s">매일 마시기 좋은 균형. 우유와도 잘 어울리는 베이스.</span></span></li>
+                    <li><span class="n">LINE 02</span><span class="t"><b>싱글 오리진</b><span class="s">산지의 개성을 살린 라인. 시즌별로 교체됩니다.</span></span></li>
+                    <li><span class="n">LINE 03</span><span class="t"><b>선물 세트</b><span class="s">카페·사무실 납품용 구성. 라벨과 포장은 협의 가능.</span></span></li>
+                  </ol>
+                  <div class="panel-cta">
+                    <button class="btn btn--ink" data-inquiry="드립백 구매">드립백 구매 문의 <span class="ar" aria-hidden="true">→</span></button>
+                  </div>
+                </div>
+                <div class="panel-vis">
+                  <figure class="frame frame--43">
+                    <img src="dripbag.jpg" width="1440" height="1080" loading="lazy"
+                         alt="아이보리 배경 위에 놓인 다크 톤 커피 패키지와 한 잔의 커피">
+                    <figcaption><span>Signature / Drip Bag</span><span>Growbeans</span></figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 04 MEDIA CONSOLE ───────────────────── -->
+  <section class="sec media" id="media">
+    <div class="wrap">
+      <div class="console-top">
+        <span class="ct-l"><i class="led" aria-hidden="true"></i>On Air — Studio Console</span>
+        <span class="ct-r">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span id="clock">SEOUL 00:00:00</span>
+        </span>
+      </div>
+
+      <div class="media-head">
+        <div>
+          <p class="kicker" style="color:var(--copper)">Section 04 — Media</p>
+          <h2>3채널 미디어 허브</h2>
+        </div>
+        <p class="sec-lead">
+          유튜브에서 검증하고, 인스타에서 보여 주고, 틱톡에서 퍼뜨립니다.
+          채널마다 하는 일이 다르고, 보는 사람도 다릅니다.
+        </p>
+      </div>
+
+      <div class="tabs" role="group" aria-label="채널 필터">
+        <button class="tab" data-filter="all" aria-pressed="true"><i aria-hidden="true"></i>All Channels</button>
+        <button class="tab" data-filter="yt" aria-pressed="false"><i aria-hidden="true"></i>YouTube</button>
+        <button class="tab" data-filter="ig" aria-pressed="false"><i aria-hidden="true"></i>Instagram</button>
+        <button class="tab" data-filter="tt" aria-pressed="false"><i aria-hidden="true"></i>TikTok</button>
+      </div>
+
+      <div class="monitors" id="monitors" style="margin-top:clamp(18px,3vw,26px)">
+
+        <!-- YouTube -->
+        <article class="monitor" data-ch="yt">
+          <div class="mon-screen mon-screen--169">
+            <img src="hero.jpg" width="1600" height="900" loading="lazy" alt="유튜브 롱폼 추출 실험 영상 스틸">
+            <span class="mon-ch">CH 01 / YouTube</span>
+            <span class="mon-live"><i aria-hidden="true"></i>On Air</span>
+            <span class="mon-play" aria-hidden="true"></span>
+            <span class="mon-tc"><span>00:32</span><span class="bar"><span></span></span><span>12:08</span></span>
+          </div>
+          <div class="mon-body">
+            <p class="mon-handle">@growbeans</p>
+            <span class="mon-case">Case · CAFEMANO</span>
+            <h3>실전 검증 롱폼 · 매장 투어</h3>
+            <p class="mon-desc"><b>CAFEMANO 마노 브루잉 머신 협업</b>이 이 채널의 대표 사례입니다. 추출 실험과 장비 비교, 매장 투어까지 393편의 기록.</p>
+            <ul class="mon-formats">
+              <li><span class="n">01</span><span><b>CAFEMANO 협업 · 롱폼 검증</b><em>울트라 라이트 편 2,266회 (최근 1년 최고) · 마노 2그룹 실험</em></span></li>
+              <li><span class="n">02</span><span><b>매장 레시피</b><em>카라멜마끼아또·카페모카 3.2만 회</em></span></li>
+              <li><span class="n">03</span><span><b>교육 시리즈</b><em>바리스타 2급 1강 2.8만 회</em></span></li>
+            </ul>
+            <a class="mon-link" href="https://www.youtube.com/@growbeans">채널 열기 <span class="ar" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <!-- Instagram -->
+        <article class="monitor" data-ch="ig">
+          <div class="mon-screen mon-screen--45">
+            <img src="latte-real.jpg" width="1200" height="1600" loading="lazy"
+                 alt="그로우빈스 매장에서 직접 찍은 라떼아트 네 잔 — 하트와 로제타">
+            <span class="mon-ch">CH 02 / Instagram</span>
+            <span class="mon-live"><i aria-hidden="true"></i>Still</span>
+            <span class="mon-stamp">Latte Art</span>
+            <span class="mon-tc"><span>4:5</span><span class="bar"><span style="width:64%"></span></span><span>Real shot</span></span>
+          </div>
+          <div class="mon-body">
+            <p class="mon-handle">@growbeans_</p>
+            <h3>라떼아트 감각샷 · 교육 스케치</h3>
+            <p class="mon-desc">매장에서 실제로 나간 잔과 교실 풍경. 손끝의 감도를 그대로.</p>
+            <ul class="mon-formats">
+              <li><span class="n">01</span><span><b>릴스 · 감각샷</b><em>회오리 라떼, 에칭팬 하트 클로즈업</em></span></li>
+              <li><span class="n">02</span><span><b>교육 스케치</b><em>첫 시연 날, 강사 과정 교실 비하인드</em></span></li>
+              <li><span class="n">03</span><span><b>메뉴 · 공간</b><em>시즌 메뉴와 방화동 매장의 분위기</em></span></li>
+            </ul>
+            <a class="mon-link" href="https://www.instagram.com/growbeans_/">채널 열기 <span class="ar" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <!-- TikTok -->
+        <article class="monitor" data-ch="tt">
+          <div class="mon-screen mon-screen--916">
+            <img src="academy.jpg" width="1440" height="1080" loading="lazy" alt="틱톡 숏폼 추출 장면 스틸">
+            <span class="mon-ch">CH 03 / TikTok</span>
+            <span class="mon-live"><i aria-hidden="true"></i>30s</span>
+            <span class="mon-stamp">30s Hook</span>
+            <span class="mon-tc"><span>00:03</span><span class="bar"><span style="width:12%"></span></span><span>00:30</span></span>
+          </div>
+          <div class="mon-body">
+            <p class="mon-handle">@growbeans (준비 중)</p>
+            <span class="mon-case">Case · CAFEMANO</span>
+            <h3>30초 추출 훅</h3>
+            <p class="mon-desc">처음 보는 사람을 3초 안에 붙잡는 세로 영상. <b>마노 점드립 실험</b>을 30초로 잘라 붙인 숏폼이 이 채널의 출발점입니다.</p>
+            <ul class="mon-formats">
+              <li><span class="n">01</span><span><b>추출 훅</b><em>MANO3 PRO-H2 점드립 · CAFEMANO 협업</em></span></li>
+              <li><span class="n">02</span><span><b>라떼아트 30초</b><em>하트 한 번에 그리기</em></span></li>
+              <li><span class="n">03</span><span><b>사장 인사이트</b><em>개인카페 원가 3가지</em></span></li>
+            </ul>
+            <button class="mon-link" data-hold="틱톡 핸들은 확정 후 연결됩니다.">핸들 확정 후 연결 <span class="ar" aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="media-note">
+        <b>@growbeans · @growbeans_</b>
+        <span>
+          유튜브는 <b>@growbeans</b>, 인스타그램은 <b>@growbeans_</b> 실제 계정으로 연결됩니다. 틱톡은 준비 중입니다.
+          인스타그램 화면의 사진은 매장에서 촬영한 실제 라떼아트 컷입니다.
+          YouTube·TikTok의 <b>CAFEMANO</b> 표기는 매장에서 실제로 진행한 마노 브루잉 머신 협업 사례입니다.
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ── 05 CONTACT ─────────────────────────── -->
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="runhead">
+        <span>Section 05 — Inquiry</span>
+        <span class="rh-r">1 min</span>
+      </div>
+
+      <div class="contact-grid" style="margin-top:clamp(22px,4vw,34px)">
+        <div>
+          <h2 class="sec-title">1분 간편 문의</h2>
+          <p class="sec-lead">
+            유형 하나 고르고 연락처만 남겨 주세요.
+            나머지는 그로우빈스가 직접 여쭐게요.
+          </p>
+          <div class="contact-meta">
+            <div><span class="k">Base</span><span class="v">서울특별시 강서구 양천로18길 16 (방화동)<br>그로우빈스 · 커피 아카데미</span></div>
+            <div><span class="k">Phone</span><span class="v"><a href="tel:+821073550922">010-7355-0922</a></span></div>
+            <div><span class="k">Email</span><span class="v">sungchin@naver.com</span></div>
+            <div><span class="k">SNS</span><span class="v"><a href="https://www.instagram.com/growbeans_/">인스타그램 @growbeans_</a><br><a href="https://www.youtube.com/@growbeans">유튜브 @growbeans</a></span></div>
+            <div><span class="k">Menu</span><span class="v">강사 육성 · 3채널 협업 · 원두 납품 · 드립백 구매</span></div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="form-kicker">
+            <span>Inquiry Form</span>
+            <b>Prototype</b>
+          </div>
+
+          <div class="done" id="doneBox" hidden role="status" aria-live="polite">
+            <span class="tick" aria-hidden="true">✓</span>
+            <div>
+              <b id="doneTitle">접수 테스트가 완료되었습니다</b>
+              <p id="doneText"></p>
+            </div>
+          </div>
+
+          <form id="inquiryForm" novalidate>
+            <div class="chips" role="group" aria-label="문의 유형">
+              <button type="button" class="chip" data-type="강사 육성" aria-pressed="false">강사 육성</button>
+              <button type="button" class="chip" data-type="3채널 협업" aria-pressed="false">3채널 협업</button>
+              <button type="button" class="chip" data-type="원두 납품" aria-pressed="false">원두 납품</button>
+              <button type="button" class="chip" data-type="드립백 구매" aria-pressed="false">드립백 구매</button>
+            </div>
+
+            <div class="fields">
+              <div class="field">
+                <label for="fName">Name / 성함<span class="req" aria-hidden="true">*</span></label>
+                <input id="fName" name="name" type="text" autocomplete="name" placeholder="예) 권성진" aria-describedby="errName">
+                <span class="field-err" id="errName"></span>
+              </div>
+              <div class="field">
+                <label for="fPhone">Phone / 연락처<span class="req" aria-hidden="true">*</span></label>
+                <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" aria-describedby="errPhone">
+                <span class="field-err" id="errPhone"></span>
+              </div>
+              <div class="field field--full">
+                <label for="fMemo">Memo / 간단 메모</label>
+                <textarea id="fMemo" name="memo" rows="3" placeholder="예) 4주 강사 과정 일정 문의 / 김포 매장 촬영 상담"></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn--ink" type="submit" style="width:100%">시안 접수 테스트 <span class="ar" aria-hidden="true">→</span></button>
+              <p class="form-note">이 시안에서는 실제로 전송되지 않고, 화면에서만 접수 결과를 확인합니다.</p>
+              <p class="form-direct">바로 연락하시려면 <a href="tel:+821073550922">010-7355-0922</a><br>메일 sungchin@naver.com</p>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="revise">
+        <p>이 시안은 계속 고칠 수 있습니다. 바꾸고 싶은 부분을 그대로 말해 주세요.</p>
+        <a href="prompt:그로우빈스 홈페이지 시안에서 수정하고 싶은 부분을 말할게.">수정 요청하기 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ───────────────────────────────── -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <b>GROWBEANS</b>
+        <p>서울특별시 강서구 양천로18길 16 (방화동)<br>그로우빈스 · 커피 아카데미</p>
+        <div class="foot-contact">
+          <a href="tel:+821073550922"><span class="k">Phone</span>010-7355-0922</a>
+          <span class="fc"><span class="k">Email</span>sungchin@naver.com</span>
+          <a href="https://www.instagram.com/growbeans_/"><span class="k">Instagram</span>@growbeans_</a>
+          <a href="https://www.youtube.com/@growbeans"><span class="k">YouTube</span>@growbeans</a>
+        </div>
+      </div>
+      <nav class="foot-nav" aria-label="바닥 메뉴">
+        <a href="#history">30년 이력</a>
+        <a href="#proof">자격·검증</a>
+        <a href="#philosophy">철학</a>
+        <a href="#business">강사 육성</a>
+        <a href="#contact">협업·납품</a>
+        <a href="#media">미디어·스토어</a>
+      </nav>
+    </div>
+    <p class="foot-wm" aria-hidden="true">GROWBEANS</p>
+    <div class="foot-bot">
+      <span>© 2026 Growbeans · 권성진</span>
+      <span>Web prototype v2 / Editorial</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ── header bar + mobile nav ── */
+  var bar = document.getElementById("headBar");
+  var nav = document.getElementById("nav");
+  var navToggle = document.getElementById("navToggle");
+
+  function onScroll(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.width = (ratio * 100).toFixed(2) + "%";
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
+  function closeNav(){
+    nav.classList.remove("is-open");
+    navToggle.setAttribute("aria-expanded","false");
+    navToggle.setAttribute("aria-label","메뉴 열기");
+  }
+  navToggle.addEventListener("click", function(){
+    var open = nav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+  });
+  nav.addEventListener("click", function(e){ if(e.target.closest("a")) closeNav(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeNav(); });
+
+  /* ── marquee: duplicate one half so the loop is seamless ── */
+  var track = document.getElementById("mqTrack");
+  var half = track.querySelector(".mq-half");
+  if(half){
+    // repeat the set enough to outrun a wide screen, then clone the whole half
+    var base = half.innerHTML;
+    half.innerHTML = base + base;
+    var clone = half.cloneNode(true);
+    clone.setAttribute("aria-hidden","true");
+    track.appendChild(clone);
+  }
+
+  /* ── clock (Seoul) ── */
+  var clock = document.getElementById("clock");
+  function tick(){
+    try{
+      var t = new Date().toLocaleTimeString("en-GB", {timeZone:"Asia/Seoul", hour12:false});
+      clock.textContent = "SEOUL " + t;
+    }catch(e){
+      var d = new Date();
+      clock.textContent = "SEOUL " + String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+    }
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ── reveal ── */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, {rootMargin:"0px 0px -6% 0px", threshold:0.06});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add("is-in"); });
+  }
+
+  /* ── archive: nodes / index / readout sync ── */
+  var nodes = Array.prototype.slice.call(document.querySelectorAll(".cnode"));
+  var eraBtns = Array.prototype.slice.call(document.querySelectorAll(".era-btn"));
+  var reads = Array.prototype.slice.call(document.querySelectorAll(".pr"));
+  var guide = document.getElementById("cguide");
+  var NODE_X = {"1996":"12.5%","2009":"37.5%","2014":"62.5%","2017":"87.5%"};
+
+  function setEra(year){
+    nodes.forEach(function(n){ n.setAttribute("aria-pressed", n.getAttribute("data-year") === year ? "true" : "false"); });
+    eraBtns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-year") === year ? "true" : "false"); });
+    reads.forEach(function(r){ r.classList.toggle("is-on", r.getAttribute("data-year") === year); });
+    if(guide && NODE_X[year]) guide.style.left = NODE_X[year];
+  }
+  nodes.concat(eraBtns).forEach(function(el){
+    el.addEventListener("click", function(){ setEra(el.getAttribute("data-year")); });
+  });
+
+  /* ── business accordion ── */
+  var rows = Array.prototype.slice.call(document.querySelectorAll(".index .row"));
+  function syncRow(row, open){
+    var btn = row.querySelector(".row-btn");
+    var panel = row.querySelector(".panel");
+    row.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if(panel){
+      if(open) panel.removeAttribute("inert");
+      else panel.setAttribute("inert", "");
+    }
+  }
+  rows.forEach(function(row){
+    syncRow(row, row.classList.contains("is-open"));
+    row.querySelector(".row-btn").addEventListener("click", function(){
+      var wasOpen = row.classList.contains("is-open");
+      rows.forEach(function(r){ syncRow(r, false); });
+      if(!wasOpen) syncRow(row, true);
+    });
+  });
+
+  /* ── toast ── */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-on");
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("is-on"); }, 2800);
+  }
+
+  /* ── media filter ── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var monitors = Array.prototype.slice.call(document.querySelectorAll(".monitor"));
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      var key = tab.getAttribute("data-filter");
+      tabs.forEach(function(t){ t.setAttribute("aria-pressed", t === tab ? "true" : "false"); });
+      monitors.forEach(function(m){
+        var show = key === "all" || m.getAttribute("data-ch") === key;
+        m.hidden = !show;
+      });
+    });
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-hold]")).forEach(function(btn){
+    btn.addEventListener("click", function(){ toast(btn.getAttribute("data-hold")); });
+  });
+
+  /* ── inquiry form ── */
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var form = document.getElementById("inquiryForm");
+  var fName = document.getElementById("fName");
+  var fPhone = document.getElementById("fPhone");
+  var fMemo = document.getElementById("fMemo");
+  var errName = document.getElementById("errName");
+  var errPhone = document.getElementById("errPhone");
+  var doneBox = document.getElementById("doneBox");
+  var doneTitle = document.getElementById("doneTitle");
+  var doneText = document.getElementById("doneText");
+  var selectedType = "";
+  var STORE_KEY = "growbeans.inquiryType";
+
+  function selectType(value){
+    selectedType = value;
+    chips.forEach(function(c){
+      c.setAttribute("aria-pressed", c.getAttribute("data-type") === value ? "true" : "false");
+    });
+    try{ localStorage.setItem(STORE_KEY, value); }catch(e){}
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){ selectType(chip.getAttribute("data-type")); });
+  });
+
+  try{
+    var saved = localStorage.getItem(STORE_KEY);
+    if(saved && chips.some(function(c){ return c.getAttribute("data-type") === saved; })) selectType(saved);
+  }catch(e){}
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-inquiry]")).forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var v = btn.getAttribute("data-inquiry");
+      selectType(v);
+      document.getElementById("contact").scrollIntoView({behavior:"smooth", block:"start"});
+      setTimeout(function(){
+        var target = chips.filter(function(c){ return c.getAttribute("data-type") === v; })[0];
+        if(target) target.focus({preventScroll:true});
+        toast(v + " 문의로 준비했습니다 — 연락처만 남겨 주세요");
+      }, 420);
+    });
+  });
+
+  function clearErr(input, err){
+    input.removeAttribute("aria-invalid");
+    if(err) err.textContent = "";
+  }
+
+  fName.addEventListener("input", function(){ if(fName.value.trim()) clearErr(fName, errName); });
+  fPhone.addEventListener("input", function(){
+    if(fPhone.value.replace(/[^0-9]/g,"").length >= 9) clearErr(fPhone, errPhone);
+  });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var ok = true;
+    var nameVal = fName.value.trim();
+    var phoneVal = fPhone.value.trim();
+
+    if(!selectedType){
+      toast("문의 유형을 먼저 골라 주세요.");
+      chips[0].focus();
+      return;
+    }
+    if(!nameVal){
+      fName.setAttribute("aria-invalid","true");
+      errName.textContent = "성함을 입력해 주세요.";
+      ok = false;
+    } else clearErr(fName, errName);
+
+    if(phoneVal.replace(/[^0-9]/g,"").length < 9){
+      fPhone.setAttribute("aria-invalid","true");
+      errPhone.textContent = "연락처를 정확히 입력해 주세요. (숫자 9자리 이상)";
+      ok = false;
+    } else clearErr(fPhone, errPhone);
+
+    if(!ok){
+      var bad = form.querySelector('[aria-invalid="true"]');
+      if(bad) bad.focus();
+      return;
+    }
+
+    doneTitle.textContent = "접수 테스트가 완료되었습니다";
+    doneText.textContent = "[" + selectedType + "] " + nameVal + " 님 · " + phoneVal
+      + (fMemo.value.trim() ? " — " + fMemo.value.trim() : "")
+      + " · 실제 발송은 연결 후 작동합니다.";
+    doneBox.hidden = false;
+    toast("접수 테스트 완료 — " + selectedType);
+  });
+})();
+</script>
+</body>
+</html>
