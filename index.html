@@ -768,6 +768,9 @@
   }
   .done b{display:block;font-size:12px;color:var(--ink)}
   .done p{margin-top:3px;font-size:11px;line-height:1.65;color:var(--muted);word-break:keep-all}
+  .done .done-fallback{margin-top:7px;font-size:10.5px;color:var(--muted)}
+  .done .done-fallback a{color:var(--ink);border-bottom:1px solid rgba(201,112,54,.55);padding-bottom:1px}
+  .done .done-fallback a:hover{color:var(--copper-deep)}
   .revise{
     margin-top:clamp(32px,5vw,54px);padding-top:16px;border-top:1px solid var(--line);
     display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
@@ -1535,7 +1538,7 @@
             <span class="mon-tc"><span>00:03</span><span class="bar"><span style="width:12%"></span></span><span>00:30</span></span>
           </div>
           <div class="mon-body">
-            <p class="mon-handle">@growbeans (준비 중)</p>
+            <p class="mon-handle">TikTok 숏폼 채널</p>
             <span class="mon-case">Case · CAFEMANO</span>
             <h3>30초 추출 훅</h3>
             <p class="mon-desc">처음 보는 사람을 3초 안에 붙잡는 세로 영상. <b>마노 점드립 실험</b>을 30초로 잘라 붙인 숏폼이 이 채널의 출발점입니다.</p>
@@ -1544,7 +1547,7 @@
               <li><span class="n">02</span><span><b>라떼아트 30초</b><em>하트 한 번에 그리기</em></span></li>
               <li><span class="n">03</span><span><b>사장 인사이트</b><em>개인카페 원가 3가지</em></span></li>
             </ul>
-            <button class="mon-link" data-hold="틱톡 핸들은 확정 후 연결됩니다.">핸들 확정 후 연결 <span class="ar" aria-hidden="true">↗</span></button>
+            <a class="mon-link" href="#contact" data-inquiry="3채널 협업">3채널 협업 문의 <span class="ar" aria-hidden="true">↗</span></a>
           </div>
         </article>
 
@@ -1553,7 +1556,7 @@
       <p class="media-note">
         <b>@growbeans · @growbeans_</b>
         <span>
-          유튜브는 <b>@growbeans</b>, 인스타그램은 <b>@growbeans_</b> 실제 계정으로 연결됩니다. 틱톡은 준비 중입니다.
+          유튜브는 <b>@growbeans</b>, 인스타그램은 <b>@growbeans_</b> 실제 계정으로 연결됩니다. 틱톡은 3채널 협업 문의로 연결됩니다.
           인스타그램 화면의 사진은 매장에서 촬영한 실제 라떼아트 컷입니다.
           YouTube·TikTok의 <b>CAFEMANO</b> 표기는 매장에서 실제로 진행한 마노 브루잉 머신 협업 사례입니다.
         </span>
@@ -1588,14 +1591,15 @@
         <div class="form-card">
           <div class="form-kicker">
             <span>Inquiry Form</span>
-            <b>Prototype</b>
+            <b>Direct</b>
           </div>
 
           <div class="done" id="doneBox" hidden role="status" aria-live="polite">
             <span class="tick" aria-hidden="true">✓</span>
             <div>
-              <b id="doneTitle">접수 테스트가 완료되었습니다</b>
+              <b id="doneTitle">문의 내용이 준비되었습니다</b>
               <p id="doneText"></p>
+              <p class="done-fallback">메일 앱이 자동으로 열리지 않으면 <a href="mailto:sungchin@naver.com">sungchin@naver.com</a> 또는 <a href="tel:+821073550922">010-7355-0922</a>로 보내 주세요.</p>
             </div>
           </div>
 
@@ -1625,17 +1629,12 @@
             </div>
 
             <div class="form-actions">
-              <button class="btn btn--ink" type="submit" style="width:100%">시안 접수 테스트 <span class="ar" aria-hidden="true">→</span></button>
-              <p class="form-note">이 시안에서는 실제로 전송되지 않고, 화면에서만 접수 결과를 확인합니다.</p>
-              <p class="form-direct">바로 연락하시려면 <a href="tel:+821073550922">010-7355-0922</a><br>메일 sungchin@naver.com</p>
+              <button class="btn btn--ink" type="submit" style="width:100%">문의 보내기 <span class="ar" aria-hidden="true">→</span></button>
+              <p class="form-note">보내기를 누르면 메일 앱이 열리고, 그대로 전송하시면 그로우빈스에 접수됩니다.</p>
+              <p class="form-direct">바로 연락하시려면 <a href="tel:+821073550922">010-7355-0922</a><br>메일 <a href="mailto:sungchin@naver.com">sungchin@naver.com</a></p>
             </div>
           </form>
         </div>
-      </div>
-
-      <div class="revise">
-        <p>이 시안은 계속 고칠 수 있습니다. 바꾸고 싶은 부분을 그대로 말해 주세요.</p>
-        <a href="prompt:그로우빈스 홈페이지 시안에서 수정하고 싶은 부분을 말할게.">수정 요청하기 <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -1668,7 +1667,7 @@
     <p class="foot-wm" aria-hidden="true">GROWBEANS</p>
     <div class="foot-bot">
       <span>© 2026 Growbeans · 권성진</span>
-      <span>Web prototype v2 / Editorial</span>
+      <span>BANGHWA-DONG · SEOUL</span>
     </div>
   </div>
 </footer>
@@ -1807,11 +1806,8 @@
     });
   });
 
-  Array.prototype.slice.call(document.querySelectorAll("[data-hold]")).forEach(function(btn){
-    btn.addEventListener("click", function(){ toast(btn.getAttribute("data-hold")); });
-  });
-
   /* ── inquiry form ── */
+  var INQUIRY_EMAIL = "sungchin@naver.com";
   var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
   var form = document.getElementById("inquiryForm");
   var fName = document.getElementById("fName");
@@ -1894,12 +1890,28 @@
       return;
     }
 
-    doneTitle.textContent = "접수 테스트가 완료되었습니다";
+    var memoVal = fMemo.value.trim();
+    var subject = "[그로우빈스 문의] " + selectedType + " — " + nameVal;
+    var body = [
+      "문의 유형: " + selectedType,
+      "성함: " + nameVal,
+      "연락처: " + phoneVal,
+      "",
+      memoVal ? "메모: " + memoVal : "메모: (없음)",
+      "",
+      "— 그로우빈스 홈페이지 문의 폼에서 보냄"
+    ].join("\r\n");
+
+    var mailto = "mailto:" + INQUIRY_EMAIL
+      + "?subject=" + encodeURIComponent(subject)
+      + "&body=" + encodeURIComponent(body);
+
+    doneTitle.textContent = "문의 내용을 메일로 준비했습니다";
     doneText.textContent = "[" + selectedType + "] " + nameVal + " 님 · " + phoneVal
-      + (fMemo.value.trim() ? " — " + fMemo.value.trim() : "")
-      + " · 실제 발송은 연결 후 작동합니다.";
+      + " — 열린 메일 앱에서 전송을 눌러 주세요.";
     doneBox.hidden = false;
-    toast("접수 테스트 완료 — " + selectedType);
+    window.location.href = mailto;
+    toast("메일 앱에서 전송을 눌러 주세요");
   });
 })();
 </script>
