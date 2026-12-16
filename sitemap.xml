@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://growbeans01.github.io/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://growbeans01.github.io/hero.jpg</image:loc>
+      <image:title>그로우빈스 — 30년 커피 현장</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://growbeans01.github.io/latte-real.jpg</image:loc>
+      <image:title>그로우빈스 라떼아트</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://growbeans01.github.io/dripbag.jpg</image:loc>
+      <image:title>그로우빈스 시그니처 드립백</image:title>
+    </image:image>
+  </url>
+</urlset>

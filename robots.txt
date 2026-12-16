@@ -1,0 +1,33 @@
+# robots.txt — https://growbeans01.github.io/
+# 그로우빈스 홈페이지. 검색엔진과 AI 검색 크롤러 모두 허용합니다.
+
+User-agent: *
+Allow: /
+
+# 네이버 검색 (Yeti)
+User-agent: Yeti
+Allow: /
+
+# 구글 검색
+User-agent: Googlebot
+Allow: /
+User-agent: Googlebot-Image
+Allow: /
+
+# 빙 검색 / ChatGPT 검색
+User-agent: Bingbot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: GPTBot
+Allow: /
+
+# 다음·카카오 검색
+User-agent: Daum
+Allow: /
+User-agent: Daumoa
+Allow: /
+
+Sitemap: https://growbeans01.github.io/sitemap.xml
